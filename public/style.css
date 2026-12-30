@@ -15,9 +15,9 @@ nav a:hover,.active{color:var(--blue)}
 .active:after{content:'';position:absolute;bottom:-9px;right:15%;width:70%;height:3px;border-radius:4px;background:var(--sky)}
 .btn{justify-content:center;gap:12px;padding:11px 26px;border-radius:40px;background:var(--blue);color:white;font-weight:bold;border:1.5px solid var(--blue);transition:.2s}
 .btn:hover,.float:hover{transform:translateY(-3px);box-shadow:0 7px 19px #10376222}
-.bar .btn{padding:9px 25px}
+.bar .contactLink{padding:9px 25px}
 .bar svg{width:20px}
-#menu{display:none}
+#navToggle{display:none}
 :root{--blue:#0069be;--navy:#092e56}
 .bar{height:94px}
 .logo{width:94px}
@@ -35,9 +35,8 @@ p{color:#354e68;font-size:20px;line-height:1.9;margin:0}
 .actions .btn{font-size:max(15px,1.28vw);padding:.83vw 1.7vw}
 .actions svg{width:1.4em;height:1.4em}
 .outline{color:var(--blue);background:#ffffff8c}
-.flight{position:absolute;width:18%;height:auto;left:37%;top:11%;stroke:white;stroke-width:3.5;stroke-dasharray:9 12;animation:trail 16s linear infinite}
+.flight{position:absolute;width:18%;height:auto;left:37%;top:11%;stroke:white;stroke-width:3.5;stroke-dasharray:9 12;animation:enter .7s var(--curve)}
 .star{fill:white;stroke-dasharray:none}
-@keyframes trail{to{stroke-dashoffset:-210}}
 .wave{position:absolute;bottom:-1px;width:100%;height:5.5vw;fill:white;stroke:none;right:0}
 .down{position:absolute;bottom:2.7vw;left:50%;transform:translate(-50%,50%);background:white;border-radius:50%;padding:11px;display:grid;box-shadow:0 6px 24px #0d569728;color:var(--blue)}
 .down:hover svg{transform:translateY(3px)}
@@ -80,7 +79,7 @@ summary{cursor:pointer;color:var(--navy);font-weight:bold;font-size:21px;display
 summary:after{content:'+';color:var(--blue);font:26px sans-serif}
 details[open] summary{color:var(--blue);margin-bottom:14px}
 details[open] summary:after{content:'−'}
-footer{padding:65px 0;background:radial-gradient(ellipse at top,#0c609f,#072e59);color:white;text-align:center}
+footer{padding:65px 0;background:#072e59;color:white;text-align:center}
 .links{justify-content:center;gap:24px;margin-bottom:42px}
 .links>*{border-bottom:1px solid #7dcff2}
 .links svg{vertical-align:middle}
@@ -97,8 +96,8 @@ dialog .btn{margin:15px auto 0}
 @media(max-width:1050px){
 nav{display:none;position:absolute;top:100%;width:100%;background:white;padding:25px;box-shadow:0 20px 25px #1232;border-radius:0 0 18px 18px}
 nav.open{display:flex;flex-direction:column}
-#menu{display:flex;margin-right:20px}
-.bar .btn{margin-right:auto}
+#navToggle{display:flex;margin-right:20px}
+.bar .contactLink{margin-right:auto}
 .actions .btn{font-size:15px;padding:10px 13px;gap:6px}
 .grid{gap:14px}
 .card{font-size:18px}
@@ -124,7 +123,7 @@ p{font-size:18px}
 section{padding:45px 0}
 }
 @media(max-width:600px){
-.bar{height:76px}.logo{width:76px}.bar .btn{font-size:15px;padding:7px 15px;gap:7px}
+.bar{height:76px}.logo{width:76px}.bar .contactLink{font-size:15px;padding:7px 15px;gap:7px}
 .hero{background:linear-gradient(to top,transparent 50vw,#e6f5ff 62vw),url(sky.webp) left bottom/157% auto no-repeat}
 .intro{padding-bottom:64vw}
 h1{font-size:12vw}
@@ -139,3 +138,70 @@ i{width:90px}
 footer{padding-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:root{--curve:cubic-bezier(.22,1,.36,1)}
+header{background:#dff3ff url(sky.webp) left top/100% 100000%;padding:16px 0}
+.bar{height:80px;padding:0 24px;border-radius:24px;background:#fffffff2;backdrop-filter:blur(24px);box-shadow:0 8px 24px #14417212}
+.logo{width:80px;mix-blend-mode:multiply}
+.contactLink{display:flex;align-items:center;gap:8px;color:var(--blue);font-weight:bold}
+.bar .contactLink{padding:8px 12px}
+h1,h2,h3{text-wrap:balance}
+h1,.copy p{max-width:680px}
+h1{font-size:72px}
+p{font-size:18px;text-wrap:pretty}
+.copy p{font-size:20px}
+.welcome{font-size:18px}
+h2{font-size:48px}
+.card,summary{font-size:20px}
+.grid{gap:24px}
+section{padding:80px 0}
+.btn,.actions .btn{font-size:18px;padding:8px 12px;min-height:48px}
+.actions .btn,footer .btn{padding-inline:24px}
+.actions .btn{box-shadow:0 8px 24px #0069be29}
+footer .btn{background:white;color:var(--blue);margin:0 auto 32px}
+[hidden]{display:none!important}
+.promise{text-align:center;padding:24px 16px 96px}
+.promise h2{margin:auto;max-width:680px;line-height:1.45}
+.promise span{opacity:.3;transition:opacity .5s var(--curve)}
+.promise .lit{opacity:1}
+.shown{animation:rise .7s var(--curve) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+:focus-visible{outline:3px solid #f89e0a;outline-offset:4px}
+button:active,a:active{scale:.98}
+button,.btn,.card,i,nav a,dialog[open]{transition:transform .5s var(--curve),color .3s var(--curve),opacity .3s var(--curve);animation-timing-function:var(--curve)}
+@media(min-width:1550px){h1{font-size:96px}.copy p,.welcome{font-size:24px}}
+@media(max-width:1150px){h1{font-size:60px}.copy p{font-size:18px}.bar{width:94%}nav{gap:24px}}
+@media(max-width:1050px){
+.bar{backdrop-filter:none}.bar .contactLink{margin-right:auto}
+#navToggle{width:40px;height:40px;flex-direction:column;justify-content:center;align-items:center;gap:6px;margin-right:8px}
+#navToggle span{height:2px;width:24px;background:currentColor;transition:transform .5s var(--curve)}
+#navToggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+#navToggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+body:has(nav.open){overflow:hidden}
+header:has(nav.open){position:fixed;inset:0;z-index:8;background:#f5fbfff5;backdrop-filter:blur(24px)}
+nav.open{background:transparent;height:calc(100dvh - 112px);overflow:auto;right:0;box-shadow:none;gap:32px;padding-top:48px}
+nav.open a{font-size:24px;animation:rise .4s var(--curve) backwards}
+nav a:nth-child(2){animation-delay:60ms}
+nav a:nth-child(3){animation-delay:120ms}
+nav a:nth-child(4){animation-delay:180ms}
+nav a:nth-child(5){animation-delay:240ms}
+}
+@media(max-width:900px){
+header{background:#e6f5ff;padding:12px 0}
+.bar{height:72px;padding:0 12px}
+.logo{width:72px}
+h2{font-size:36px}
+.grid{gap:16px}
+.promise{padding:24px 16px 64px}
+section{padding:48px 0}
+}
+@media(max-width:600px){
+h1{font-size:48px}
+h2{font-size:30px}
+.welcome,.bar .contactLink,.copy p,.card{font-size:16px}
+.actions .btn,footer .btn{font-size:16px}
+.grid{gap:12px}
+.promise h2{font-size:24px}
+summary{font-size:18px}
+.intro{padding-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.promise span{opacity:1}}
