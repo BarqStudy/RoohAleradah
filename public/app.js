@@ -93,6 +93,7 @@ function drawBlog(scroll){
     list.append(entry)
   }
   if(!matches.length) list.textContent='لا توجد مقالات في هذا القسم حاليًا.'
+  watchCards()
   if(scroll && anchor==='blog'){
     $('#blog').focus({preventScroll:true})
     $('#blog').scrollIntoView()
@@ -112,6 +113,16 @@ function syncGallery(){
   $('#next').disabled=at>=end-2
   $('progress').value=end?1+7*at/end:8
 }
+const appear=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting) continue
+    target.classList.add('arrived')
+    appear.unobserve(target)
+  }
+})
+function watchCards(){
+  document.querySelectorAll('.service:not(.arrived),.stories > *:not(.arrived)').forEach(card=>appear.observe(card))
+}
 function render(rows){
   if(!rows.length){gallery.textContent='لا توجد خدمات للعرض حاليًا.';return}
   $('.indexArt b').textContent=String(rows.length).padStart(2,'0')
@@ -119,18 +130,24 @@ function render(rows){
     const id=keys[icons.indexOf(icon)]
     names[id]=title
     const tile=link('','#blog/'+id,'service')
-    tile.append(photo(id),element('small',String(index+1).padStart(2,'0')),element('h3',title),
+    const crystal=photo(id)
+    crystal.className='crystal'
+    tile.style.setProperty('--order',index%4)
+    tile.append(crystal,element('small',String(index+1).padStart(2,'0')),element('h3',title),
       element('p',description),element('span','مقالات القسم ←'))
     return tile
   }))
   for(const [selector,direction] of [['#next',-1],['#prev',1]]){
     $(selector).onclick=()=>gallery.scrollBy({left:direction*(gallery.firstChild.offsetWidth+24)})
   }
+  watchCards()
   gallery.onscroll=syncGallery
   addEventListener('resize',syncGallery)
   syncGallery()
   drawBlog(true)
-  addEventListener('hashchange',()=>drawBlog(true))
+  addEventListener('hashchange',()=>{
+    if(location.hash.startsWith('#blog')) drawBlog(true)
+  })
 }
 fetch('services.json').then(r=>r.json()).then(render).catch(()=>{
   gallery.textContent='تعذّر تحميل الخدمات. يرجى تحديث الصفحة.'
@@ -158,10 +175,12 @@ if(!reduced.matches && 'IntersectionObserver' in window){
       reveal.unobserve(entry.target)
     }
   })
-  document.querySelectorAll('.split,#faq').forEach(el=>reveal.observe(el))
+  document.querySelectorAll('.split,#faq,.groupIntro,.deck,footer .links').forEach(el=>reveal.observe(el))
   const words=tagline.querySelectorAll('span')
   let queued=false
   function paint(){
+    const total=document.documentElement.scrollHeight-innerHeight
+    $('.readingLine').style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/total))+')'
     const progress=(innerHeight*0.9-tagline.getBoundingClientRect().top)/(innerHeight*0.38)
     words.forEach((word,index)=>word.classList.toggle('lit',progress>index/words.length))
     queued=false
@@ -196,3 +215,62 @@ if(!reduced.matches){
   })
   for(const el of document.querySelectorAll('.chapter, .portrait, footer h2')) entrance.observe(el)
 }
+
+// The first three layers move together. Only the front card is interactive.
+const deck=$('.groupList')
+const cards=Array.from(deck.children)
+let current=0
+const dots=cards.map((card,index)=>{
+  const button=element('button')
+  button.setAttribute('aria-label',card.querySelector('h3').textContent)
+  button.onclick=()=>turn(index)
+  $('#dots').append(button)
+  return button
+})
+function turn(index){
+  current=(index+cards.length)%cards.length
+  cards.forEach((card,i)=>{
+    const depth=(i-current+cards.length)%cards.length
+    card.dataset.depth=Math.min(3,depth)
+    card.inert=depth!==0
+    dots[i].setAttribute('aria-current',String(depth===0))
+  })
+  $('#announcement').textContent=(current+1)+' من '+cards.length+'، '+dots[current].getAttribute('aria-label')
+}
+turn(0)
+$('#backCard').onclick=()=>turn(current-1)
+$('#forwardCard').onclick=()=>turn(current+1)
+deck.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  deck.focus({preventScroll:true})
+  turn(current+(e.key==='ArrowRight'?-1:1))
+}
+let drag=null
+deck.addEventListener('dragstart',e=>e.preventDefault())
+deck.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}
+}
+deck.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  const dx=e.clientX-drag.x
+  if(!drag.moved){
+    if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
+    deck.setPointerCapture(e.pointerId)
+    drag.moved=true
+    deck.classList.add('dragging')
+  }
+  deck.style.setProperty('--dx',Math.max(-140,Math.min(140,dx))+'px')
+}
+function finishDrag(e){
+  if(!drag||drag.id!==e.pointerId)return
+  const delta=e.clientX-drag.x
+  const change=drag.moved&&Math.abs(delta)>42&&e.type==='pointerup'
+  drag=null
+  deck.classList.remove('dragging')
+  deck.style.removeProperty('--dx')
+  if(change)turn(current+(delta>0?1:-1))
+}
+deck.onpointerup=deck.onpointercancel=finishDrag
+deck.onlostpointercapture=e=>{if(e.target===deck) finishDrag(e)}
