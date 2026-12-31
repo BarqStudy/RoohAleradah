@@ -4,12 +4,30 @@ const whatsapp='https://wa.me/966530442644'
 document.querySelectorAll('[data-register]').forEach(button=>button.onclick=()=>dialog.showModal())
 $('.close').onclick=()=>dialog.close()
 $('#phone').oninput=()=>$('#phone').setCustomValidity('')
+function review(active){
+  for(const selector of ['#fields','#advance']) $(selector).hidden=active
+  for(const selector of ['#review','#send','#edit']) $(selector).hidden=!active
+  dialog.classList.toggle('reviewing',active)
+  dialog.scrollTop=0
+}
+$('#edit').onclick=()=>{review(false);$('#kind').focus()}
+dialog.onclose=()=>review(false)
 $('form').onsubmit=event=>{
   event.preventDefault()
   const mobile=$('#phone').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[ -]/g,'')
   if(!/^(?:0|\+?966)5\d{8}$/.test(mobile)){
     $('#phone').setCustomValidity('أدخل رقم جوال سعودي يبدأ بـ 05 أو +9665')
     $('#phone').reportValidity()
+    return
+  }
+  if(!dialog.classList.contains('reviewing')){
+    const summary=$('#review dl')
+    summary.replaceChildren()
+    for(const [label,value] of [['نوع الطلب',$('#kind').value],['مقدّم الطلب',$('#guardian').value.trim()],['الجوال',mobile],['المدينة',$('#city').value.trim()]]){
+      summary.append(element('dt',label),element('dd',value))
+    }
+    review(true)
+    $('#edit').focus()
     return
   }
   const message=['السلام عليكم، أرغب في تقديم طلب تسجيل مبدئي',
@@ -80,6 +98,13 @@ function drawBlog(scroll){
     $('#blog').scrollIntoView()
   }
 }
+$('#showAll').onclick=()=>{
+  const expanded=gallery.classList.toggle('expanded')
+  $('#showAll').textContent=expanded?'عرض مختصر':'عرض الكل'
+  $('#showAll').setAttribute('aria-expanded',expanded)
+  $('.galleryNav').hidden=expanded
+  syncGallery()
+}
 function syncGallery(){
   const end=gallery.scrollWidth-gallery.clientWidth
   const at=Math.abs(gallery.scrollLeft)
@@ -119,7 +144,7 @@ document.addEventListener('keydown',e=>{
     $('#navToggle').focus()
   }
 })
-document.querySelectorAll('details').forEach(d=>d.name='faq')
+document.querySelectorAll('#faq details').forEach(d=>d.name='faq')
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const tagline=$('.promise h2')
