@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>طلبات التسجيل | روح الإرادة</title>
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="connection.js?v=6"></script><script defer src="admin.js?v=6"></script></head>
+<body class="admin"><main class="wrap">
+<a href="./">مركز روح الإرادة للرعاية النهارية ←</a>
+<h2>طلبات التسجيل</h2>
+<form id="login" method="post">
+<label>البريد الإلكتروني للإدارة<input type="email" id="email" dir="ltr" autocomplete="username" required></label>
+<label>كلمة المرور<input type="password" id="password" dir="ltr" autocomplete="current-password" required></label>
+<button class="btn" disabled>دخول الإدارة</button>
+</form>
+<p id="notice" role="status">لوحة الإدارة بانتظار تفعيل الاتصال بقاعدة البيانات.</p>
+<div id="desk" hidden><div class="tools"><button id="refresh">تحديث الطلبات</button><button id="logout">تسجيل الخروج</button></div>
+<div id="records"></div><div class="tools"><button id="before">السابق</button><button id="after">التالي</button></div></div>
+</main></body></html>

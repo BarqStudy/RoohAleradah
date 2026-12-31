@@ -1,40 +1,4 @@
 const $ = selector => document.querySelector(selector)
-const dialog=$('dialog')
-const whatsapp='https://wa.me/966530442644'
-document.querySelectorAll('[data-register]').forEach(button=>button.onclick=()=>dialog.showModal())
-$('.close').onclick=()=>dialog.close()
-$('#phone').oninput=()=>$('#phone').setCustomValidity('')
-function review(active){
-  for(const selector of ['#fields','#advance']) $(selector).hidden=active
-  for(const selector of ['#review','#send','#edit']) $(selector).hidden=!active
-  dialog.classList.toggle('reviewing',active)
-  dialog.scrollTop=0
-}
-$('#edit').onclick=()=>{review(false);$('#kind').focus()}
-dialog.onclose=()=>review(false)
-$('form').onsubmit=event=>{
-  event.preventDefault()
-  const mobile=$('#phone').value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[ -]/g,'')
-  if(!/^(?:0|\+?966)5\d{8}$/.test(mobile)){
-    $('#phone').setCustomValidity('أدخل رقم جوال سعودي يبدأ بـ 05 أو +9665')
-    $('#phone').reportValidity()
-    return
-  }
-  if(!dialog.classList.contains('reviewing')){
-    const summary=$('#review dl')
-    summary.replaceChildren()
-    for(const [label,value] of [['نوع الطلب',$('#kind').value],['مقدّم الطلب',$('#guardian').value.trim()],['الجوال',mobile],['المدينة',$('#city').value.trim()]]){
-      summary.append(element('dt',label),element('dd',value))
-    }
-    review(true)
-    $('#edit').focus()
-    return
-  }
-  const message=['السلام عليكم، أرغب في تقديم طلب تسجيل مبدئي',
-    'مقدّم الطلب: '+$('#guardian').value.trim(),'الجوال: '+mobile,
-    'المدينة: '+$('#city').value.trim(),'الطلب: '+$('#kind').value].join('\n')
-  location.assign(whatsapp+'?text='+encodeURIComponent(message))
-}
 const nav=$('nav')
 $('#navToggle').onclick=()=>$('#navToggle').setAttribute('aria-expanded',nav.classList.toggle('open'))
 nav.onclick=()=>{
@@ -49,17 +13,11 @@ highlight()
 const keys=['movement','daily','speech','family','psychology','skills','play','behavior']
 const icons=['person-standing','hand-heart','messages-square','users-round','brain','briefcase-business','blocks','heart-handshake']
 const gallery=$('.grid')
-const names={}
 function element(tag,text,cls){
   const node=document.createElement(tag)
   if(text) node.textContent=text
   if(cls) node.className=cls
   return node
-}
-function link(text,href,cls){
-  const a=element('a',text,cls)
-  a.href=href
-  return a
 }
 function photo(key){
   const i=keys.indexOf(key)
@@ -67,37 +25,6 @@ function photo(key){
   pic.setAttribute('aria-hidden','true')
   pic.style.backgroundPosition=(i%4*100/3)+'% '+(i>=4?100:0)+'%'
   return pic
-}
-function drawBlog(scroll){
-  const [anchor,key,slug]=location.hash.slice(1).split('/')
-  const category=keys.includes(key)?key:''
-  const list=$('.stories')
-  const filters=$('.filters')
-  filters.replaceChildren()
-  list.replaceChildren()
-  for(const id of ['',...keys]){
-    const filter=link(id?names[id]:'الكل',id?'#blog/'+id:'#blog')
-    if(id===category) filter.setAttribute('aria-current','true')
-    filters.append(filter)
-  }
-  const matches=posts.filter(([id])=>!category||category===id)
-  const selected=matches.find(([id,path])=>category===id && path===slug)
-  list.classList.toggle('reading',!!selected)
-  for(const [id,path,title,...paragraphs] of selected?[selected]:matches){
-    const entry=selected?element('article'):link('','#blog/'+id+'/'+path)
-    entry.append(photo(id),element('small',names[id]),element('h3',title))
-    if(selected){
-      for(const paragraph of paragraphs)entry.append(element('p',paragraph))
-      entry.append(link('كل مقالات القسم ←','#blog/'+id))
-    }else entry.append(element('span','اقرأ المقال ←'))
-    list.append(entry)
-  }
-  if(!matches.length) list.textContent='لا توجد مقالات في هذا القسم حاليًا.'
-  watchCards()
-  if(scroll && anchor==='blog'){
-    $('#blog').focus({preventScroll:true})
-    $('#blog').scrollIntoView()
-  }
 }
 $('#showAll').onclick=()=>{
   const expanded=gallery.classList.toggle('expanded')
@@ -121,20 +48,19 @@ const appear=new IntersectionObserver(entries=>{
   }
 })
 function watchCards(){
-  document.querySelectorAll('.service:not(.arrived),.stories > *:not(.arrived)').forEach(card=>appear.observe(card))
+  document.querySelectorAll('.service:not(.arrived)').forEach(card=>appear.observe(card))
 }
 function render(rows){
   if(!rows.length){gallery.textContent='لا توجد خدمات للعرض حاليًا.';return}
   $('.indexArt b').textContent=String(rows.length).padStart(2,'0')
   gallery.replaceChildren(...rows.map(([title,icon,description],index)=>{
     const id=keys[icons.indexOf(icon)]
-    names[id]=title
-    const tile=link('','#blog/'+id,'service')
+    const tile=element('article','','service')
     const crystal=photo(id)
     crystal.className='crystal'
     tile.style.setProperty('--order',index%4)
     tile.append(crystal,element('small',String(index+1).padStart(2,'0')),element('h3',title),
-      element('p',description),element('span','مقالات القسم ←'))
+      element('p',description))
     return tile
   }))
   for(const [selector,direction] of [['#next',-1],['#prev',1]]){
@@ -144,10 +70,7 @@ function render(rows){
   gallery.onscroll=syncGallery
   addEventListener('resize',syncGallery)
   syncGallery()
-  drawBlog(true)
-  addEventListener('hashchange',()=>{
-    if(location.hash.startsWith('#blog')) drawBlog(true)
-  })
+
 }
 fetch('services.json').then(r=>r.json()).then(render).catch(()=>{
   gallery.textContent='تعذّر تحميل الخدمات. يرجى تحديث الصفحة.'
@@ -175,7 +98,7 @@ if(!reduced.matches && 'IntersectionObserver' in window){
       reveal.unobserve(entry.target)
     }
   })
-  document.querySelectorAll('.split,#faq,.groupIntro,.deck,footer .links').forEach(el=>reveal.observe(el))
+  document.querySelectorAll('.split,#faq,.groupIntro,.deck,.intake,footer .links').forEach(el=>reveal.observe(el))
   const words=tagline.querySelectorAll('span')
   let queued=false
   function paint(){
@@ -198,7 +121,7 @@ const visibility=new IntersectionObserver(entries=>{
     for(const link of nav.children) link.classList.toggle('active',link.hash==='#'+(entry.target.id||'home'))
   }
 },{rootMargin:'-10% 0px -55% 0px'})
-document.querySelectorAll('.hero,#services,#about,#groups,#blog,#faq').forEach(el=>visibility.observe(el))
+document.querySelectorAll('.hero,#services,#about,#groups,#register,#faq').forEach(el=>visibility.observe(el))
 
 if(!reduced.matches){
   const hero=$('.hero')
@@ -274,3 +197,57 @@ function finishDrag(e){
 }
 deck.onpointerup=deck.onpointercancel=finishDrag
 deck.onlostpointercapture=e=>{if(e.target===deck) finishDrag(e)}
+
+const apply=$('#apply')
+const availability=$('#availability')
+if(configured){
+  rpc('ready').then(ready=>{
+    if(ready===true){
+      availability.textContent='الحقول المعلّمة بنجمة مطلوبة. التسجيل لا يعني القبول النهائي.'
+      apply.querySelector('fieldset').disabled=false
+    }
+  }).catch(()=>{})
+}
+const phone=$('#phone')
+phone.oninput=()=>phone.setCustomValidity('')
+let requestId
+apply.oninput=()=>{requestId=null}
+apply.onsubmit=async event=>{
+  event.preventDefault()
+  const fields=apply.querySelector('fieldset')
+  if(fields.disabled || !configured)return
+  const mobile=phone.value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[ -]/g,'').replace(/^\+?966/,'0')
+  if(!/^05\d{8}$/.test(mobile)){
+    phone.setCustomValidity('أدخل رقم جوال سعودي يبدأ بـ 05 أو +9665')
+    phone.reportValidity()
+    return
+  }
+  fields.disabled=true
+  availability.textContent='جارٍ إرسال الطلب…'
+  try{
+    requestId??=crypto.randomUUID()
+    const saved=await rpc('apply',{
+      request_id:requestId,student_name:$('#student').value.trim(),mobile,
+      location_name:$('#area').value.trim(),assessment:$('#diagnosis').value.trim(),
+      years:$('#age').valueAsNumber,guardian_consent:$('.consent input').checked
+    })
+    if(saved!==true)throw Error('Not confirmed')
+    apply.reset()
+    apply.hidden=availability.hidden=true
+    $('#thanks').hidden=false
+    $('#thanks').focus()
+  }catch{
+    availability.textContent='تعذّر تأكيد استلام الطلب. حاولوا مرة أخرى أو اتصلوا بالمركز.'
+    fields.disabled=false
+  }
+}
+
+const tones=['#eaf4ff','#f4faff','#d9eaff','#e5f2ff','#c7e1fc','#eaf3ff','#f9fbff','#dbeaff']
+const sections=[...document.querySelectorAll('main > *,footer')]
+const theme=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    entry.target.classList.toggle('inView',entry.isIntersecting)
+    if(entry.isIntersecting)document.body.style.backgroundColor=tones[sections.indexOf(entry.target)]
+  }
+},{rootMargin:'-44% 0px -44% 0px'})
+sections.forEach(section=>theme.observe(section))
