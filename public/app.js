@@ -138,7 +138,7 @@ const visibility=new IntersectionObserver(entries=>{
     for(const link of nav.children) link.classList.toggle('active',link.hash==='#'+(entry.target.id||'home'))
   }
 },{rootMargin:'-10% 0px -55% 0px'})
-document.querySelectorAll('.hero,#services,#groups,#register,#faq').forEach(el=>visibility.observe(el))
+document.querySelectorAll('.hero,#services,#groups,#highlights,#faq').forEach(el=>visibility.observe(el))
 
 if(!reduced.matches){
   const hero=$('.hero')
