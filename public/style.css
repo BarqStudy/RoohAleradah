@@ -506,7 +506,7 @@ header.scrolled nav:not(.open){background:#03193599}
 .footGrid a:hover,.fine a:hover{color:#99d8ff;transform:translateY(-2px)}
 .seal{align-self:center}
 .seal img{width:clamp(150px,15vw,218px);display:block}
-.dial{direction:ltr;font:21px/1.6 sans-serif}
+.dial{font:21px/1.6 sans-serif}
 .fine,.footGrid bdi{font-size:15px;color:#bed4e8}
 .fine{display:flex;align-items:center;gap:28px;padding:26px 60px 34px}
 .fine span{margin-left:auto}
@@ -519,4 +519,10 @@ header.scrolled nav:not(.open){background:#03193599}
  .silk{opacity:.29;left:-24%;width:80%}
  .reach h2 em{display:block}
  .reach a{font-size:16px}
+}
+.footGrid div a,.fine a{display:flex;align-items:center;gap:10px;min-height:40px}
+.footGrid svg,.fine svg{width:19px;height:19px;flex:none;color:#a9ddff;stroke-width:1.65}
+@media(max-width:380px){
+ .footGrid div a,.fine a{gap:6px;font-size:15px}
+ .footGrid svg,.fine svg{width:16px;height:16px}
 }
