@@ -28,7 +28,7 @@
 <path d="M-60 127Q0 165 60 127L0 209Z" fill="url(#deep)"/>
 <path d="M-60 150l44 100M60 150L16 250" fill="none" stroke="#94b6d4" stroke-width="4"/>
 <rect x="40" y="201" width="40" height="28" rx="5" fill="#6393be"/>
-<path d="M51 214h18m-9-9v18" stroke="#fff" stroke-width="4"/>
+<path d="M50 215l7 7 13-14" fill="none" stroke="#fff" stroke-width="4"/>
 </g></defs>
 <use href="#specialist" transform="translate(165 158) scale(.82)"/>
 <use href="#specialist" transform="translate(475 158) scale(.82)"/>
