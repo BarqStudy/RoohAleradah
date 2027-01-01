@@ -10,7 +10,7 @@ async function request(path,data,token){
     method:'POST',headers,body:JSON.stringify(data),cache:'no-store',
     referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)
   })
-  if(!result.ok) throw Error('Request failed')
+  if(!result.ok) throw Object.assign(Error('Request failed'),{status:result.status})
   return result.status===204?null:result.json()
 }
 const rpc=(name,data={},token)=>request('/rest/v1/rpc/rooh_'+name,data,token)

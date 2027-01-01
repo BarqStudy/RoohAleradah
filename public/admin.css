@@ -1,0 +1,28 @@
+.admin{min-height:100vh;background:radial-gradient(ellipse at 85% 0,#dcefff,transparent 55%),#f4f8fd}
+.admin details,.admin #login{box-shadow:0 12px 40px #143e7110;border:1px solid #dbe9f7}
+.admin summary{gap:12px;flex-wrap:wrap}
+.admin summary strong{flex:1;min-width:120px}
+.admin small,.admin dt{font-size:15px;color:#476883;font-weight:400}
+.admin summary span{font-size:15px;padding:4px 14px;border-radius:30px}
+.badge{background:#def0ff;color:#09538f}
+.admin dl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;background:#f3f8ff;padding:22px;border-radius:16px;margin-bottom:6px}
+.admin dd{margin:2px 0 0;font-weight:bold;white-space:pre-line}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#desk button,#desk a{padding:10px 18px;border-radius:14px;background:#eaf3ff;color:#114880;font-size:16px;display:inline-block}
+#desk .primary{background:#104d91;color:white}
+#desk .red{color:#992642;background:#ffedf1}
+#desk button:not(:disabled):hover,#desk a:hover{transform:translateY(-2px);box-shadow:0 5px 12px #0f36671c}
+#desk button:disabled{opacity:.5;cursor:default}
+.admin .decision{max-width:none;background:#fafcff;border:1px solid #d8e6f6;border-radius:18px;padding:20px;margin:20px 0 0;display:grid;gap:12px;justify-items:start}
+.decision label,.decision textarea{width:100%}
+.decision textarea{display:block;font:inherit;min-height:110px;padding:14px;border:1px solid #b3cce5;border-radius:12px;resize:vertical;margin-top:8px}
+.decision p{margin:0;white-space:pre-wrap}
+.feedback{color:#992642}
+.feedback:empty{display:none}
+@media(max-width:680px){
+.admin main{padding:26px 0;width:94%}
+.admin details,.admin .decision,.admin dl{padding:14px}
+.admin dl{grid-template-columns:1fr 1fr;gap:14px}
+.admin summary small{order:2;width:100%}
+.actions>*{flex:auto;text-align:center}
+}
