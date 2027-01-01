@@ -1,5 +1,9 @@
 const $ = selector => document.querySelector(selector)
 const nav=$('nav')
+const siteHeader=$("header")
+function updateHeader(){siteHeader.classList.toggle("scrolled",scrollY>48)}
+window.addEventListener("scroll",updateHeader,{passive:true})
+updateHeader()
 $('#navToggle').onclick=()=>$('#navToggle').setAttribute('aria-expanded',nav.classList.toggle('open'))
 nav.onclick=()=>{
   nav.classList.remove('open')
