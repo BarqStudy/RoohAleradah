@@ -19,9 +19,9 @@
 <title>مركز روح الإرادة للرعاية النهارية</title>
 <link rel="icon" href="logo.png">
 <link rel="preload" href="thmanyah-sans-regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script defer src="connection.js?v=8"></script>
-<script defer src="app.js?v=14"></script>
+<script defer src="app.js?v=15"></script>
 </head>
 <body id="home">
 <div class="readingLine" aria-hidden="true"></div>
@@ -126,26 +126,26 @@
 </div><div aria-live="polite" aria-atomic="true" id="announcement"></div>
 <a class="btn" href="#register">طلب التسجيل <svg><use href="icons.svg#arrow-left"/></svg></a>
 </div></section>
-<section id="register">
+<section id="register" aria-labelledby="registrationTitle">
 <div class="wrap intake">
-<aside class="why">
-<div class="ribbon"><b dir="ltr">A+</b> تصنيف من وزارة الموارد البشرية والتنمية الاجتماعية</div>
-<h2>لماذا روح الإرادة؟</h2>
-<ul><li>كوادر متخصصة ومؤهلة</li><li>حافلات نقل آمنة</li><li>برامج تأهيلية متكاملة</li><li>متابعة مستمرة مع الأسرة</li></ul>
-<a href="tel:+966530442644"><svg><use href="icons.svg#phone"/></svg> 0530442644</a>
-</aside>
+<div class="invitation">
+<span class="free">التسجيل والنقل مجانًا</span>
+<h2 id="registrationTitle">خطوتكم الأولى<br><span>تبــدأ هنــا</span></h2>
+<p>قدّموا طلبكم، وسيتواصل معكم فريق روح الإرادة بعد مراجعته لمناقشة احتياجات أبنائكم والخطوات القادمة.</p>
+<a href="tel:+966530442644">للمساعدة في التسجيل <bdi dir="ltr">053 044 2644</bdi></a>
+</div>
 <div class="application">
-<h2>طلـب التسجيـل</h2>
+<h3>طلـب التسجيـل</h3>
 <p id="availability" role="status">التسجيل الإلكتروني غير متاح حاليًا. للاستفسار اتصلوا بالمركز على 0530442644.</p>
 <form id="apply" method="post" autocomplete="off">
 <fieldset disabled>
-<label>اسم الطالب/ـة <em>*</em><input id="student" required minlength="2" maxlength="100" pattern=".*\S.*"></label>
+<label class="studentName">اسم الطالب/ـة <em>*</em><input id="student" required minlength="2" maxlength="100" pattern=".*\S.*\S.*" placeholder="الاسم الكامل"></label>
+<label class="years">العمر <em>*</em><input id="age" type="number" required min="0" max="120" step="1" placeholder="بالسنوات"></label>
+<label class="assessment">التشخيص <em>*</em><input id="diagnosis" required maxlength="150" pattern=".*\S.*" placeholder="اكتب التشخيص"></label>
 <label>جوال ولي الأمر <em>*</em><input id="phone" dir="ltr" type="tel" maxlength="18" placeholder="05XXXXXXXX" required></label>
 <label>الموقع <em>*</em><input id="area" required maxlength="100" placeholder="المدينة والحي" pattern=".*\S.*"></label>
-<label>التشخيص <em>*</em><input id="diagnosis" required maxlength="150" pattern=".*\S.*"></label>
-<label>العمر <em>*</em><input id="age" type="number" required min="0" max="120" step="1" placeholder="بالسنوات"></label>
 <label class="consent"><input type="checkbox" required> أوافق بصفتي ولي الأمر على حفظ هذه البيانات لدى المركز لمراجعة الطلب والتواصل معي.</label>
-<button class="btn" type="submit">إرسال طلب التسجيل</button>
+<button class="btn" type="submit">إرسال طلب التسجيل <span aria-hidden="true">←</span></button>
 </fieldset>
 </form>
 <div id="thanks" hidden tabindex="-1" role="status"><strong>شكرًا لكم، استلمنا طلبكم.</strong><p>سيتواصل معكم فريق الإدارة قريبًا. تقديم طلب التسجيل لا يعني القبول النهائي.</p></div>

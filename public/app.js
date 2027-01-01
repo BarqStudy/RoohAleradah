@@ -208,12 +208,16 @@ function finishDrag(e){
 deck.onpointerup=deck.onpointercancel=finishDrag
 deck.onlostpointercapture=e=>{if(e.target===deck) finishDrag(e)}
 
+new IntersectionObserver(([entry])=>{
+  entry.target.classList.toggle('nearContact',entry.isIntersecting)
+},{rootMargin:'0px 0px -10px 0px'}).observe($('#register'))
+
 const apply=$('#apply')
 const availability=$('#availability')
 if(configured){
   rpc('ready').then(ready=>{
     if(ready===true){
-      availability.textContent='الحقول المعلّمة بنجمة مطلوبة. التسجيل لا يعني القبول النهائي.'
+      availability.textContent='جميع الحقول مطلوبة. تقديم الطلب لا يعني القبول النهائي.'
       apply.querySelector('fieldset').disabled=false
     }
   }).catch(()=>{})
@@ -249,6 +253,7 @@ apply.onsubmit=async event=>{
   }catch{
     availability.textContent='تعذّر تأكيد استلام الطلب. حاولوا مرة أخرى أو اتصلوا بالمركز.'
     fields.disabled=false
+    availability.scrollIntoView({block:"nearest"})
   }
 }
 
