@@ -104,11 +104,7 @@ topics.forEach(topic=>{
 })
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const tagline=$('.promise h2')
 if(!reduced.matches && 'IntersectionObserver' in window){
-  tagline.innerHTML=tagline.innerHTML.split('<br>').map(line=>
-    line.split(' ').map(word=>'<span>'+word+'</span>').join(' ')
-  ).join('<br>')
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries) if(entry.isIntersecting){
       entry.target.classList.add('shown')
@@ -116,13 +112,10 @@ if(!reduced.matches && 'IntersectionObserver' in window){
     }
   })
   document.querySelectorAll('#faq,.benefits,.groupIntro,.deck,.intake,footer .links').forEach(el=>reveal.observe(el))
-  const words=tagline.querySelectorAll('span')
   let queued=false
   function paint(){
     const total=document.documentElement.scrollHeight-innerHeight
     $('.readingLine').style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/total))+')'
-    const progress=(innerHeight*0.9-tagline.getBoundingClientRect().top)/(innerHeight*0.38)
-    words.forEach((word,index)=>word.classList.toggle('lit',progress>index/words.length))
     queued=false
   }
   function schedule(){
