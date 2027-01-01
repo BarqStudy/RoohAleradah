@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 32 160 160">
+  <g fill="#62bbe6">
+    <ellipse cx="150" cy="51" rx="8" ry="17"/>
+    <ellipse cx="112" cy="65" rx="7" ry="18" transform="rotate(-30 112 65)"/>
+    <ellipse cx="188" cy="65" rx="7" ry="18" transform="rotate(30 188 65)"/>
+    <ellipse cx="90" cy="94" rx="7" ry="17" transform="rotate(-60 90 94)"/>
+    <ellipse cx="210" cy="94" rx="7" ry="17" transform="rotate(60 210 94)"/>
+    <circle cx="171" cy="90" r="6"/>
+    <path d="M181 105l-16-7-12 19 11 18" fill="none" stroke="#62bbe6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#075fa7">
+    <circle cx="130" cy="88" r="6.5"/>
+    <path d="M146 98l-16 3 2 16 17-2 10 9" fill="none" stroke="#075fa7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M124 105a18 18 0 1 0 28 20l-5-4a12 12 0 1 1-22-9Z"/>
+    <g id="hand">
+      <path d="M142 191c-10-15-29-15-43-37-7-11-9-33-4-32 6 0 1 23 25 36-7-7-19-18-10-18 7 1 20 10 27 15 10 7 13 26 5 36Z"/>
+      <path d="M108 144q-10-12-7-21 3-4 4 4l3 17m1-7q-3-16 3-14l-1 14Z"/>
+    </g>
+    <use href="#hand" transform="translate(300 0) scale(-1 1)"/>
+  </g>
+</svg>
