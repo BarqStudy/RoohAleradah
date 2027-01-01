@@ -98,7 +98,7 @@ if(!reduced.matches && 'IntersectionObserver' in window){
       reveal.unobserve(entry.target)
     }
   })
-  document.querySelectorAll('.split,#faq,.groupIntro,.deck,.intake,footer .links').forEach(el=>reveal.observe(el))
+  document.querySelectorAll('#faq,.groupIntro,.deck,.intake,footer .links').forEach(el=>reveal.observe(el))
   const words=tagline.querySelectorAll('span')
   let queued=false
   function paint(){
@@ -121,7 +121,7 @@ const visibility=new IntersectionObserver(entries=>{
     for(const link of nav.children) link.classList.toggle('active',link.hash==='#'+(entry.target.id||'home'))
   }
 },{rootMargin:'-10% 0px -55% 0px'})
-document.querySelectorAll('.hero,#services,#about,#groups,#register,#faq').forEach(el=>visibility.observe(el))
+document.querySelectorAll('.hero,#services,#groups,#register,#faq').forEach(el=>visibility.observe(el))
 
 if(!reduced.matches){
   const hero=$('.hero')
@@ -136,15 +136,16 @@ if(!reduced.matches){
       entrance.unobserve(entry.target)
     }
   })
-  for(const el of document.querySelectorAll('.chapter, .portrait, footer h2')) entrance.observe(el)
+  for(const el of document.querySelectorAll('.chapter, footer h2')) entrance.observe(el)
 }
 
-// The first three layers move together. Only the front card is interactive.
+// Signed offsets place neighboring cards on opposite sides of the selected category.
 const deck=$('.groupList')
 const cards=Array.from(deck.children)
-let current=0
+let current=0, suppressClick=false
 const dots=cards.map((card,index)=>{
   const button=element('button')
+  card.onclick=()=>{if(!suppressClick)turn(index)}
   button.setAttribute('aria-label',card.querySelector('h3').textContent)
   button.onclick=()=>turn(index)
   $('#dots').append(button)
@@ -154,11 +155,15 @@ function turn(index){
   current=(index+cards.length)%cards.length
   cards.forEach((card,i)=>{
     const depth=(i-current+cards.length)%cards.length
-    card.dataset.depth=Math.min(3,depth)
-    card.inert=depth!==0
+    card.dataset.depth=depth>cards.length/2?depth-cards.length:depth
+    card.inert=false
+    card.setAttribute('aria-hidden',String(depth!==0))
     dots[i].setAttribute('aria-current',String(depth===0))
   })
-  $('#announcement').textContent=(current+1)+' من '+cards.length+'، '+dots[current].getAttribute('aria-label')
+  const name=element('span')
+  name.className='sr'
+  name.textContent=cards[current].querySelector('h3').textContent+'، '
+  $('#announcement').replaceChildren(name,cards[current].querySelector('p').cloneNode(true))
 }
 turn(0)
 $('#backCard').onclick=()=>turn(current-1)
@@ -173,6 +178,7 @@ let drag=null
 deck.addEventListener('dragstart',e=>e.preventDefault())
 deck.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return
+  suppressClick=false
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}
 }
 deck.onpointermove=e=>{
@@ -181,7 +187,7 @@ deck.onpointermove=e=>{
   if(!drag.moved){
     if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-drag.y))return
     deck.setPointerCapture(e.pointerId)
-    drag.moved=true
+    suppressClick=drag.moved=true
     deck.classList.add('dragging')
   }
   deck.style.setProperty('--dx',Math.max(-140,Math.min(140,dx))+'px')
@@ -242,7 +248,7 @@ apply.onsubmit=async event=>{
   }
 }
 
-const tones=['#eaf4ff','#e2f1ff','#f4faff','#d9eaff','#e5f2ff','#c7e1fc','#eaf3ff','#f9fbff','#dbeaff']
+const tones=['#eaf4ff','#e2f1ff','#f4faff','#d9eaff','#c7e1fc','#eaf3ff','#f9fbff','#dbeaff']
 const sections=[...document.querySelectorAll('main > *,footer')]
 const theme=new IntersectionObserver(entries=>{
   for(const entry of entries){
