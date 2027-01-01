@@ -317,10 +317,10 @@ button:disabled{cursor:not-allowed;opacity:.65}
 .buildingMark{position:absolute;left:48.75%;top:34.8%;translate:-50% -50%;width:13.75%;aspect-ratio:1;border-radius:50%;background:white url(logo.png) 50% 22% / 176% auto no-repeat;pointer-events:none}
 .buildingName{position:absolute;top:50.5%;left:48.75%;translate:-50% -50%;white-space:nowrap;font-size:3.4cqw;font-weight:bold;color:#123e68;line-height:1.6;padding:0 1.6cqw;background:linear-gradient(white,#e2effb);border:1px solid white;border-radius:1.5cqw;box-shadow:0 .6cqw 1cqw #15385f40;pointer-events:none}
 .campus button{position:absolute;inset:var(--y) auto auto var(--x);translate:-50% -50%;display:grid;place-items:center;width:clamp(44px,4vw,62px);aspect-ratio:1;border:2px solid white;border-radius:50%;color:#104784;background:#ffffffed;box-shadow:0 8px 24px #00367444;font-weight:bold}
-.campus button:nth-of-type(1){--x:49%;--y:13%}
-.campus button:nth-of-type(2){--x:22%;--y:43%}
-.campus button:nth-of-type(3){--x:82%;--y:76%}
-.campus button:nth-of-type(4){--x:74%;--y:41%}
+.campus button:nth-of-type(1){--x:84%;--y:11%}
+.campus button:nth-of-type(2){--x:12%;--y:35%}
+.campus button:nth-of-type(3){--x:93%;--y:70%}
+.campus button:nth-of-type(4){--x:11%;--y:78%}
 .campus button:is([aria-pressed=true],:hover){background:#31577e;color:white;transform:scale(1.12)}
 .campus button[aria-pressed=true]:after{content:'';position:absolute;inset:-9px;border:1px solid #719bbf;border-radius:50%;animation:pinWave 2.8s infinite}
 @keyframes pinWave{to{transform:scale(1.4);opacity:0}}
@@ -478,4 +478,17 @@ header.scrolled nav:not(.open){background:#03193599}
 .promise.inView span path{stroke-dasharray:1;animation:ink .85s .15s ease-out backwards}
 @keyframes trailMove{from{stroke-dashoffset:44}}
 @keyframes ink{from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
+}
+
+.benefitScenes{position:relative;aspect-ratio:640/500}
+.benefitScenes>*{position:absolute;inset:0;width:100%}
+.benefits .honor[aria-pressed=false]{background:linear-gradient(135deg,#f2f8ff,#fff);color:var(--navy)}
+.benefits .honor[aria-pressed=false] .laurel,.benefits .honor[aria-pressed=false]:before{color:#31577e}
+.benefits .honor[aria-pressed=false] .laurel svg{fill:#6595be}
+.benefits button[aria-pressed=true]{background:linear-gradient(140deg,#396b94,#173556);color:white}
+.benefits button[aria-pressed=true]:before{color:#d4ecff}
+.benefits button[aria-pressed=true]>svg{filter:drop-shadow(0 1px 3px #ffffff75)}
+@media(prefers-reduced-motion:no-preference){
+  .benefitScenes>:not([hidden]){animation:sceneEnter .48s var(--curve)}
+  @keyframes sceneEnter{from{opacity:0;transform:translateY(8px) scale(.96)}}
 }

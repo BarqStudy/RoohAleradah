@@ -275,7 +275,9 @@ sections.forEach(section=>theme.observe(section))
 
 const benefits=[...document.querySelectorAll('.benefits button')]
 const pins=[...document.querySelectorAll('.campus button')]
+const illustrations=[...document.querySelector('.benefitScenes').children]
 function highlightBenefit(index){
+  illustrations.forEach((scene,i)=>scene.hidden=i!==index)
   pins.forEach((pin,i)=>{
     for(const control of [pin,benefits[i]])control.setAttribute('aria-pressed',String(i===index))
   })
@@ -283,11 +285,16 @@ function highlightBenefit(index){
 benefits.forEach((card,i)=>{
   card.id='benefit-'+i
   card.dataset.pin=pins[i].textContent
-  pins[i].setAttribute('aria-controls',card.id)
-  card.onclick=()=>highlightBenefit(i)
-  pins[i].onclick=()=>{
-    highlightBenefit(i)
-    if(card.getBoundingClientRect().bottom>innerHeight)card.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})
+  const scene=illustrations[i]
+  scene.id='illustration-'+i
+  for(const control of [card,pins[i]]){
+    control.setAttribute('aria-controls',scene.id)
+    control.onclick=()=>{
+      highlightBenefit(i)
+      if(scene.getBoundingClientRect().top<80){
+        scene.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+      }
+    }
   }
 })
 highlightBenefit(0)

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500">
+<defs>
+<linearGradient id="ice" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7d2ec"/></linearGradient>
+<linearGradient id="blue" x2=".45" y2="1"><stop stop-color="#8cc4eb"/><stop offset=".65" stop-color="#427cb2"/><stop offset="1" stop-color="#295787"/></linearGradient>
+<linearGradient id="deep" x2=".35" y2="1"><stop stop-color="#426e9e"/><stop offset="1" stop-color="#112e54"/></linearGradient>
+<linearGradient id="silver" x2="1" y2=".6"><stop stop-color="#83acce"/><stop offset=".27" stop-color="white"/><stop offset=".55" stop-color="#9cc1df"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#b1cee8"/></linearGradient>
+<path id="shine" d="M0-24Q2-2 20 0 2 2 0 24-2 2-20 0-2-2 0-24" fill="white"/>
+</defs>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.float{animation:lift 3.4s ease-in-out infinite alternate}
+.light{animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes lift{to{transform:translateY(-10px)}}
+@keyframes glow{to{opacity:.22}}
+}
+</style>
+<circle cx="320" cy="250" r="227" fill="url(#ice)"/>
+<circle cx="320" cy="250" r="246" fill="none" stroke="#93b9de" stroke-dasharray="2 10" stroke-width="2"/>
+<ellipse cx="320" cy="425" rx="213" ry="32" fill="#91b5d7" opacity=".35"/>
+<rect x="105" y="380" width="430" height="50" rx="25" fill="#92bada"/>
+<rect x="105" y="369" width="430" height="47" rx="24" fill="url(#ice)" stroke="#fff" stroke-width="2"/>
+
+<defs>
+<g id="specialist">
+<rect x="-72" y="4" width="144" height="175" rx="71" fill="url(#deep)"/>
+<ellipse cy="84" rx="50" ry="57" fill="#edc7a9"/>
+<path d="M-103 248Q-102 155-39 153L0 179 39 153Q102 155 103 248Q103 265 84 265H-84Q-103 265-103 248" fill="url(#ice)" stroke="white" stroke-width="3"/>
+<path d="M-60 127Q0 165 60 127L0 209Z" fill="url(#deep)"/>
+<path d="M-60 150l44 100M60 150L16 250" fill="none" stroke="#94b6d4" stroke-width="4"/>
+<rect x="40" y="201" width="40" height="28" rx="5" fill="#6393be"/>
+<path d="M51 214h18m-9-9v18" stroke="#fff" stroke-width="4"/>
+</g></defs>
+<use href="#specialist" transform="translate(165 158) scale(.82)"/>
+<use href="#specialist" transform="translate(475 158) scale(.82)"/>
+<use href="#specialist" transform="translate(320 68) scale(1.24)"/>
+<g class="float">
+<circle cx="320" cy="365" r="52" fill="url(#blue)" stroke="white" stroke-width="5"/>
+<path d="M320 394C253 347 306 321 320 349 334 321 387 347 320 394" fill="#fff"/>
+</g>
+</svg>
