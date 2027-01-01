@@ -98,7 +98,7 @@ if(!reduced.matches && 'IntersectionObserver' in window){
       reveal.unobserve(entry.target)
     }
   })
-  document.querySelectorAll('#faq,.groupIntro,.deck,.intake,footer .links').forEach(el=>reveal.observe(el))
+  document.querySelectorAll('#faq,.benefits,.groupIntro,.deck,.intake,footer .links').forEach(el=>reveal.observe(el))
   const words=tagline.querySelectorAll('span')
   let queued=false
   function paint(){
@@ -258,19 +258,21 @@ const theme=new IntersectionObserver(entries=>{
 },{rootMargin:'-44% 0px -44% 0px'})
 sections.forEach(section=>theme.observe(section))
 
-const benefits=[...document.querySelectorAll('.benefits details')]
+const benefits=[...document.querySelectorAll('.benefits button')]
 const pins=[...document.querySelectorAll('.campus button')]
-function syncPins(){
-  pins.forEach((pin,i)=>pin.setAttribute('aria-pressed',String(benefits[i].open)))
+function highlightBenefit(index){
+  pins.forEach((pin,i)=>{
+    for(const control of [pin,benefits[i]])control.setAttribute('aria-pressed',String(i===index))
+  })
 }
-benefits.forEach((detail,i)=>{
-  detail.id='benefit-'+i
-  detail.addEventListener('toggle',syncPins)
-  pins[i].setAttribute('aria-controls',detail.id)
+benefits.forEach((card,i)=>{
+  card.id='benefit-'+i
+  card.dataset.pin=pins[i].textContent
+  pins[i].setAttribute('aria-controls',card.id)
+  card.onclick=()=>highlightBenefit(i)
   pins[i].onclick=()=>{
-    benefits.forEach((entry,j)=>entry.open=i===j)
-    syncPins()
-    if(detail.getBoundingClientRect().bottom>innerHeight)detail.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+    highlightBenefit(i)
+    if(card.getBoundingClientRect().bottom>innerHeight)card.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})
   }
 })
-syncPins()
+highlightBenefit(0)
