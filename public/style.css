@@ -55,11 +55,10 @@ h2{font-size:clamp(40px,4vw,68px)}
 .rays{position:absolute;left:0;top:1%;width:15%;height:auto;color:#135fa0;stroke-width:8}
 .bio{flex:1}
 article{scroll-margin:30px}
-article h2,#faq h2{text-align:right;margin-bottom:16px}
+article h2{text-align:right;margin-bottom:16px}
 #groups h2{font-size:25px;margin-top:26px}
 .tags,.links{flex-wrap:wrap;gap:10px}
 .tags span{background:white;padding:8px 16px;border-radius:28px}
-#faq{display:grid;grid-template-columns:2fr 3fr;gap:32px}
 details{border-bottom:1px solid #d6e5ef;padding:20px 0;color:#485d77}
 summary{cursor:pointer;color:var(--navy);font-weight:bold;font-size:21px;display:flex;align-items:center;justify-content:space-between}
 summary:after{content:'+';color:var(--blue);font:26px sans-serif}
@@ -111,7 +110,6 @@ h1 span{display:inline}
 .down{display:none}
 .split{flex-direction:column;gap:48px}
 .portrait{width:85%;max-width:440px}
-#faq{grid-template-columns:1fr}
 header,.bar{width:100%}
 .bar{padding:0 5%}
 .logo{width:88px}
@@ -153,7 +151,6 @@ header{top:8px}
 .galleryNav button:disabled{opacity:.35;cursor:default}
 .galleryNav button:enabled:hover{background:#0a3f80;color:white}
 progress{height:6px;accent-color:var(--blue);width:min(48%,320px)}
-#faq{border-top:1px solid #c1d8f1}
 input,select{width:100%;font:inherit;background:#f4f8ff;color:var(--navy);border:1px solid #c4d7ed;padding:8px 12px;border-radius:12px}
 form p{font-size:15px}
 form .btn{margin:0}
@@ -220,8 +217,6 @@ form .btn{margin:0}
 .actions{animation-delay:.18s}
 .portrait img{transition:transform .8s var(--curve)}
 .portrait:hover img{transform:rotate(-1.5deg) scale(1.02)}
-#faq summary:after{transition:transform .4s var(--curve)}
-#faq details[open] summary:after{transform:rotate(180deg)}
 }
 
 /* Chapter transitions */
@@ -419,4 +414,51 @@ header.scrolled nav:not(.open){background:#03193599}
 }
 @media(max-width:960px){
   body:has(#register.nearContact) .float{visibility:hidden}
+}
+
+/* Family questions */
+#faq{padding-top:clamp(30px,4vw,72px)}
+.faqHead,.faqHead a,.faqHead b,.reply a{display:flex;align-items:center;gap:12px}
+.faqHead{justify-content:space-between;margin-bottom:34px}
+.faqHead h2 span{color:#426f99}
+.faqHead a{font-size:17px;color:#45617c}
+.faqHead b{border-radius:40px;background:#e2edf6;padding:9px 17px;color:#204e78}
+.faqGuide{display:grid;grid-template-columns:42fr 58fr;gap:clamp(20px,3vw,52px)}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.topics button{position:relative;display:flex;flex-direction:column;gap:14px;align-items:flex-start;justify-content:center;padding:20px 24px;background:#ffffffb8;border-radius:24px;color:#234768;border:1px solid #dce7f1;font-size:clamp(17px,1.36vw,23px);font-weight:bold;line-height:1.4;text-align:right;transition:background .32s,color .32s,transform .32s}
+.topics button:after{content:'';position:absolute;top:25px;left:24px;width:8px;height:8px;border-top:2px solid;border-left:2px solid;transform:rotate(-45deg);color:#7896b3}
+.topics svg{width:27px;height:27px;color:#4876a0;stroke-width:1.6}
+.topics button[aria-pressed=true]{background:linear-gradient(130deg,#315d88,#123659);color:white;box-shadow:0 12px 24px #193c611c;border-color:transparent}
+.topics button[aria-pressed=true] svg,.topics button[aria-pressed=true]:after{color:#bbe3ff}
+.topics button[aria-pressed=true]:after{border-radius:50%;background:currentColor;border:0}
+.answerBox{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(130deg,#cfdfef,#e6f0fa 48%,#f2f8ff);border:1px solid #d2e1f0;border-radius:36px 36px 8px 36px;padding:clamp(30px,3.5vw,60px);display:grid;align-items:center}
+.answerBox:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 5% 0%,transparent 0 19px,#fff9 20px,transparent 21px);mask-image:linear-gradient(125deg,black,transparent 58%)}
+.chats{position:absolute;top:30px;left:40px;pointer-events:none;rotate:-10deg}
+.chats i{display:grid;place-items:center;background:linear-gradient(145deg,#8fc2ee,#235689);color:white;border-radius:50% 50% 50% 13%;width:78px;aspect-ratio:1;font:700 50px/1 Thmanyah;box-shadow:inset 2px 2px 5px #ffffff80,inset -3px -6px 8px #15386536,0 10px 18px #1538652b}
+.chats i+i{position:absolute;bottom:-10px;left:-18px;width:56px;height:42px;font:20px Arial;letter-spacing:2px;background:linear-gradient(135deg,white,#d0e8ff);color:#3d6f9e;rotate:18deg;border-radius:24px 24px 5px 24px}
+.reply>span{text-align:right;font:16px Thmanyah;letter-spacing:2px;color:#3e6589;display:block}
+.reply h3{font-size:clamp(25px,2.2vw,36px);margin:24px 0 15px;padding-left:92px}
+.reply p{font-size:clamp(17px,1.35vw,22px);line-height:1.95;color:#324f6d}
+.reply a{width:fit-content;font-weight:bold;color:#1a4977;margin-top:26px;padding-bottom:3px;border-bottom:1px solid #89aac9;font-size:17px}
+@media(hover:hover){.topics button:hover,.faqHead a:hover,.reply a:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){.reply{animation:rise .48s var(--curve)}}
+@media(max-width:940px){
+.faqGuide{grid-template-columns:1fr}
+.topics{grid-template-columns:repeat(3,1fr)}
+.topics button{padding:15px}
+}
+@media(max-width:680px){
+#faq{display:flex;flex-direction:column;gap:24px}
+.faqHead{display:contents}
+.faqHead h2{text-align:center}
+.faqHead a{order:2;justify-content:center;font-size:15px;flex-wrap:wrap}
+.topics{grid-template-columns:1fr 1fr;gap:8px}
+.topics button{font-size:15px;padding:14px 9px;gap:8px;border-radius:17px;align-items:center;text-align:center}
+.topics button:after{display:none}
+.topics svg{width:23px;height:23px}
+.answerBox{padding:22px;border-radius:25px 25px 6px 25px}
+.chats{scale:.62;transform-origin:top left;top:12px;left:25px}
+.reply h3{padding:0;margin-top:32px;font-size:23px}
+.reply p{font-size:16px;line-height:1.8}
+.reply a{font-size:16px;margin-top:18px}
 }

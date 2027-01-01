@@ -88,7 +88,20 @@ document.addEventListener('keydown',e=>{
     $('#navToggle').focus()
   }
 })
-document.querySelectorAll('#faq details').forEach(d=>d.name='faq')
+const topics=[...document.querySelectorAll('#faq .topics button')]
+topics.forEach(topic=>{
+  topic.onclick=()=>{
+    for(const button of topics){
+      const selected=button===topic
+      button.setAttribute('aria-pressed',String(selected))
+      document.getElementById(button.getAttribute('aria-controls')).hidden=!selected
+    }
+    const panel=$('#faq .answerBox')
+    if(panel.getBoundingClientRect().bottom>innerHeight){
+      panel.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    }
+  }
+})
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const tagline=$('.promise h2')

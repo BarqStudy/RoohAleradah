@@ -19,9 +19,9 @@
 <title>مركز روح الإرادة للرعاية النهارية</title>
 <link rel="icon" href="logo.png">
 <link rel="preload" href="thmanyah-sans-regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script defer src="connection.js?v=8"></script>
-<script defer src="app.js?v=16"></script>
+<script defer src="app.js?v=17"></script>
 </head>
 <body id="home">
 <div class="readingLine" aria-hidden="true"></div>
@@ -150,14 +150,36 @@
 </form>
 <div id="thanks" hidden tabindex="-1" role="status"><strong>شكرًا لكم، استلمنا طلبكم.</strong><p>سيتواصل معكم فريق الإدارة قريبًا. تقديم طلب التسجيل لا يعني القبول النهائي.</p></div>
 </div></div></section>
-<section class="wrap" id="faq"><div><h2>الأسئلة الشائعة</h2><a class="btn outline" href="https://wa.me/966530442644">عندك سؤال آخر؟ <svg><use href="icons.svg#arrow-left"/></svg></a></div><div>
-<details><summary>كيف أسجّل ابني أو ابنتي؟</summary>أدخلوا بيانات الطالب ورقم جوال ولي الأمر في نموذج التسجيل. تظهر لكم رسالة تؤكد استلام الطلب، ثم تراجعه الإدارة وتتواصل معكم. تقديم الطلب لا يعني القبول النهائي.</details>
-<details><summary>هل يمكن النقل من مركز آخر؟</summary>نعم، نستقبل طلبات النقل من أي مركز إلى روح الإرادة خلال فترات النقل. قدّموا طلبكم عبر نموذج التسجيل وسنتواصل معكم لإكمال الإجراءات.</details>
-<details><summary>هل التسجيل والنقل مجانيان؟</summary>نعم، التسجيل في المركز مجاني، ونوفّر لأبنائكم حافلات آمنة للذهاب إلى المركز والعودة إلى المنزل دون رسوم. المقاعد محدودة، لذا ننصحكم بتقديم الطلب مبكرًا.</details>
-<details><summary>كيف أعرف الخدمة المناسبة لابني أو ابنتي؟</summary>أخبرونا عن المهارة التي ترغبون في تطويرها، مثل نطق الكلمات أو المشي أو تناول الطعام باستقلالية. يساعدكم فريقنا في اختيار الخدمة المناسبة.</details>
-<details><summary>ما الفرق بين العلاج الطبيعي والوظيفي؟</summary>يركّز العلاج الطبيعي على الحركة والتوازن، ويساعد العلاج الوظيفي على تطبيق المهارات في أنشطة مثل ارتداء الملابس وتناول الطعام.</details>
-<details><summary>كيف تشارك الأسرة في التأهيل؟</summary>تتيح المتابعة الأسرية مناقشة تقدّم المستفيد ومعرفة كيف يمكن تكرار الأنشطة المناسبة له في المنزل.</details>
-</div></section></main>
+<section class="wrap" id="faq" aria-labelledby="faqTitle">
+<div class="faqHead"><h2 id="faqTitle">الأسئلة <span>الشـائعة</span></h2>
+<a href="https://wa.me/966530442644">عندكم سؤال آخر؟ <b>تواصلوا معنا <svg aria-hidden="true"><use href="#wa"/></svg></b></a></div>
+<div class="faqGuide"><div class="topics" role="group" aria-label="اختر موضوع السؤال">
+<button aria-controls="answer0" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z M14 4v5h5 M9 14l2 2 4-4"/></svg>طلب التسجيل</button>
+<button aria-controls="answer1" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4 M21 17H4l4 4 M5 7v4 M19 17v-4"/></svg>النقل من مركز</button>
+<button aria-controls="answer2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5q8-3 16 0v13H4z M4 13h16 M12 5v8 M7 21v-3 M17 21v-3 M7 16h1 M16 16h1"/></svg>الرسوم والمواصلات</button>
+<button aria-controls="answer3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-4 7l4 4 M8 11l2 2 5-5"/></svg>اختيار الخدمة</button>
+<button aria-controls="answer4" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>أنواع العلاج</button>
+<button aria-controls="answer5" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11H3z M12 18C2 12 11 9 12 13C13 9 22 12 12 18Z"/></svg>دور الأسرة</button>
+</div><div class="answerBox"><div class="chats" aria-hidden="true"><i>؟</i><i>•••</i></div><div aria-live="polite" aria-atomic="true">
+<div class="reply" id="answer0">
+<span dir="ltr">01 / 06</span><h3>كيف أسجّل ابني أو ابنتي؟</h3><p>أدخلوا بيانات الطالب ورقم جوال ولي الأمر في نموذج التسجيل. تظهر لكم رسالة تؤكد استلام الطلب، ثم تراجعه الإدارة وتتواصل معكم. تقديم الطلب لا يعني القبول النهائي.</p>
+<a href="#register">تقديم طلب التسجيل <svg aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a></div>
+<div class="reply" id="answer1" hidden>
+<span dir="ltr">02 / 06</span><h3>هل يمكن النقل من مركز آخر؟</h3><p>نعم، نستقبل طلبات النقل من أي مركز إلى روح الإرادة خلال فترات النقل. قدّموا طلبكم عبر نموذج التسجيل وسنتواصل معكم لإكمال الإجراءات.</p>
+<a href="#register">تقديم طلب النقل <svg aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a></div>
+<div class="reply" id="answer2" hidden>
+<span dir="ltr">03 / 06</span><h3>هل التسجيل والنقل مجانيان؟</h3><p>نعم، التسجيل في المركز مجاني، ونوفّر لأبنائكم حافلات آمنة للذهاب إلى المركز والعودة إلى المنزل دون رسوم. المقاعد محدودة، لذا ننصحكم بتقديم الطلب مبكرًا.</p>
+<a href="#register">تقديم طلب التسجيل <svg aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a></div>
+<div class="reply" id="answer3" hidden>
+<span dir="ltr">04 / 06</span><h3>كيف أعرف الخدمة المناسبة لابني أو ابنتي؟</h3><p>أخبرونا عن المهارة التي ترغبون في تطويرها، مثل نطق الكلمات أو المشي أو تناول الطعام باستقلالية. يساعدكم فريقنا في اختيار الخدمة المناسبة.</p>
+<a href="#services">استكشاف الخدمات <svg aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a></div>
+<div class="reply" id="answer4" hidden>
+<span dir="ltr">05 / 06</span><h3>ما الفرق بين العلاج الطبيعي والوظيفي؟</h3><p>يركّز العلاج الطبيعي على الحركة والتوازن، ويساعد العلاج الوظيفي على تطبيق المهارات في أنشطة مثل ارتداء الملابس وتناول الطعام.</p>
+<a href="#services">تعرّفوا على خدماتنا <svg aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a></div>
+<div class="reply" id="answer5" hidden>
+<span dir="ltr">06 / 06</span><h3>كيف تشارك الأسرة في التأهيل؟</h3><p>تتيح المتابعة الأسرية مناقشة تقدّم المستفيد ومعرفة كيف يمكن تكرار الأنشطة المناسبة له في المنزل.</p>
+<a href="https://wa.me/966530442644">اسألوا فريقنا <svg aria-hidden="true"><use href="icons.svg#arrow-left"/></svg></a></div>
+</div></div></div></section></main>
 <footer id="contact"><div class="wrap"><h2>خلّنا نبدأ الرحلة معًا</h2><a class="btn" href="#register">طلب التسجيل <svg><use href="icons.svg#arrow-left"/></svg></a>
 <div class="links"><a href="tel:+966531212069">0531212069</a><a href="tel:+966530442644">0530442644</a><a href="https://x.com/RoohAleradah">منصة X</a><a href="https://www.snapchat.com/add/RoohAleradah">سناب شات</a></div>
 مركز روح الإرادة للرعاية النهارية · <bdi>@RoohAleradah</bdi> · <a href="admin.html">دخول الإدارة</a></div></footer>
