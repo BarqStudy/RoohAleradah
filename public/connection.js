@@ -1,6 +1,6 @@
 // Only the Supabase project URL and its public publishable key belong here.
-const projectURL=''
-const publishableKey=''
+const projectURL='https://cpynbedgchfdqrupabjy.supabase.co'
+const publishableKey='sb_publishable_rF982AFfUM6-by6oqKmlDg_JtROWxf1'
 const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(projectURL) && publishableKey.startsWith('sb_publishable_')
 async function request(path,data,token){
   if(!configured) throw Error('Not configured')
