@@ -257,12 +257,12 @@ apply.onsubmit=async event=>{
   }
 }
 
-const tones=['#eaf4ff','#e2f1ff','#f4faff','#d9eaff','#c7e1fc','#eaf3ff','#f9fbff','#dbeaff']
+const tones={services:'#f3f6fa',groups:'#eef3f8',highlights:'#eff4f8',register:'#eff4f8',faq:'#f4f7fa'}
 const sections=[...document.querySelectorAll('main > *,footer')]
 const theme=new IntersectionObserver(entries=>{
   for(const entry of entries){
     entry.target.classList.toggle('inView',entry.isIntersecting)
-    if(entry.isIntersecting)document.body.style.backgroundColor=tones[sections.indexOf(entry.target)]
+    if(entry.isIntersecting)document.body.style.backgroundColor=tones[entry.target.id] || '#f2f6fa'
   }
 },{rootMargin:'-44% 0px -44% 0px'})
 sections.forEach(section=>theme.observe(section))
