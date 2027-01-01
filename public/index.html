@@ -19,9 +19,9 @@
 <title>مركز روح الإرادة للرعاية النهارية</title>
 <link rel="icon" href="logo.png">
 <link rel="preload" href="thmanyah-sans-regular.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=10">
 <script defer src="connection.js?v=8"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=10"></script>
 </head>
 <body id="home">
 <div class="readingLine" aria-hidden="true"></div>
@@ -47,8 +47,27 @@
 </g></defs><use href="#sprig"/><use href="#sprig" transform="translate(120 0) scale(-1 1)"/><path d="M60 4L62 10L68 12L62 14L60 20L58 14L52 12L58 10Z"/></svg>
 <b dir="ltr">A+</b></div><div>مركز روح الإرادة<strong>حاصل على تصنيف <bdi dir="ltr">A+</bdi></strong></div></aside>
 <div class="aura" aria-hidden="true"></div>
-<a class="down" href="#services" aria-label="انزل للخدمات"><svg><use href="icons.svg#chevron-down"/></svg></a>
+<a class="down" href="#highlights" aria-label="اكتشف مميزات المركز"><svg><use href="icons.svg#chevron-down"/></svg></a>
 </div>
+<section id="highlights" aria-labelledby="whyTitle">
+<div class="wrap campusLayout">
+<div class="campusIntro">
+<h2 id="whyTitle">ليش تختارون<br><span>روح الإرادة؟</span></h2>
+<div class="benefits">
+<details open name="benefit"><summary><b>01</b>تصنيف <bdi dir="ltr">A+</bdi></summary><p>حصل مركز روح الإرادة للرعاية النهارية على تصنيف <bdi dir="ltr">A+</bdi> من وزارة الموارد البشرية والتنمية الاجتماعية.</p></details>
+<details name="benefit"><summary><b>02</b>كوادر متخصصة ومؤهلة</summary><p>يتابع المختصون تقدّم أبنائكم معكم، ويشاركونكم أنشطة تساعدهم على ممارسة مهاراتهم في المنزل.</p></details>
+<details name="benefit"><summary><b>03</b>نقل آمن ومجاني</summary><p>تنقل حافلات المركز أبناءكم بأمان إلى المركز وتعيدهم إلى المنزل دون رسوم إضافية.</p></details>
+<details name="benefit"><summary><b>04</b>برامج تأهيلية متكاملة</summary><p>نجمع بين خدمات الحركة والتخاطب وتنمية المهارات اليومية حسب احتياجات كل مستفيد، من طلب ما يحتاجه إلى ارتداء ملابسه بنفسه.</p></details>
+</div>
+</div>
+<div class="campus"><img src="campus.svg" width="640" height="500" alt="رسم توضيحي للمركز وحافلة النقل">
+<button aria-label="تصنيف المركز" aria-pressed="true">01</button>
+<button aria-label="كوادر متخصصة ومؤهلة">02</button>
+<button aria-label="نقل آمن ومجاني">03</button>
+<button aria-label="برامج تأهيلية متكاملة">04</button>
+</div>
+</div>
+</section>
 <section class="wrap" id="services"><div class="chapter"><h2>خدمـاتنـا</h2><button id="showAll" aria-expanded="false" aria-controls="serviceList">عرض الكل</button><div class="indexArt" aria-hidden="true"><b>08</b><span></span></div></div><div id="serviceList" class="grid" aria-live="polite">جارٍ تحميل الخدمات…</div>
 <div class="galleryNav"><button aria-label="الخدمة السابقة" id="prev">→</button><progress max="8" value="1" aria-label="موضع عرض الخدمات"></progress><button aria-label="الخدمة التالية" id="next">←</button></div></section>
 <section class="promise"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -86,7 +105,7 @@
 </div><div class="sr" aria-live="polite" id="announcement"></div></div></div></section>
 <section id="register">
 <div class="wrap intake">
-<aside class="why">
+<aside class="campusIntro">
 <div class="ribbon"><b dir="ltr">A+</b> تصنيف من وزارة الموارد البشرية والتنمية الاجتماعية</div>
 <h2>لماذا روح الإرادة؟</h2>
 <ul><li>كوادر متخصصة ومؤهلة</li><li>حافلات نقل آمنة</li><li>برامج تأهيلية متكاملة</li><li>متابعة مستمرة مع الأسرة</li></ul>
@@ -109,10 +128,10 @@
 <div id="thanks" hidden tabindex="-1" role="status"><strong>شكرًا لكم، استلمنا طلبكم.</strong><p>سيتواصل معكم فريق الإدارة قريبًا. تقديم طلب التسجيل لا يعني القبول النهائي.</p></div>
 </div></div></section>
 <section class="wrap" id="faq"><div><h2>الأسئلة الشائعة</h2><a class="btn outline" href="https://wa.me/966530442644">عندك سؤال آخر؟ <svg><use href="icons.svg#arrow-left"/></svg></a></div><div>
-<details><summary>كيف أستفسر عن التسجيل؟</summary>أدخل بيانات الطالب وجوال ولي الأمر في نموذج التسجيل. بعد تأكيد استلام الطلب تراجعه الإدارة وتتواصل معكم. تقديم الطلب لا يعني القبول النهائي.</details>
-<details><summary>هل يمكن النقل من مركز آخر؟</summary>يستقبل المركز طلبات النقل خلال الفترات المخصصة لذلك. تواصل معنا للتأكد من موعد الفترة القادمة.</details>
-<details><summary>هل التسجيل والنقل مجانيان؟</summary>ورد في إعلان فترة النقل أن التسجيل والنقل مجانيان والمقاعد محدودة. يرجى التأكد من الشروط الحالية مع المركز.</details>
-<details><summary>كيف أعرف الخدمة المناسبة لابني أو ابنتي؟</summary>اطّلع على وصف كل خدمة لمعرفة المهارات التي تدعمها، ثم اسأل الفريق عن الخطوة المناسبة. تجنّب إرسال تقارير طبية في رسالة الاستفسار الأولى.</details>
+<details><summary>كيف أسجّل ابني أو ابنتي؟</summary>أدخلوا بيانات الطالب ورقم جوال ولي الأمر في نموذج التسجيل. تظهر لكم رسالة تؤكد استلام الطلب، ثم تراجعه الإدارة وتتواصل معكم. تقديم الطلب لا يعني القبول النهائي.</details>
+<details><summary>هل يمكن النقل من مركز آخر؟</summary>نعم، نستقبل طلبات النقل من أي مركز إلى روح الإرادة خلال فترات النقل. قدّموا طلبكم عبر نموذج التسجيل وسنتواصل معكم لإكمال الإجراءات.</details>
+<details><summary>هل التسجيل والنقل مجانيان؟</summary>نعم، التسجيل في المركز مجاني، ونوفّر لأبنائكم حافلات آمنة للذهاب إلى المركز والعودة إلى المنزل دون رسوم. المقاعد محدودة، لذا ننصحكم بتقديم الطلب مبكرًا.</details>
+<details><summary>كيف أعرف الخدمة المناسبة لابني أو ابنتي؟</summary>أخبرونا عن المهارة التي ترغبون في تطويرها، مثل نطق الكلمات أو المشي أو تناول الطعام باستقلالية. يساعدكم فريقنا في اختيار الخدمة المناسبة.</details>
 <details><summary>ما الفرق بين العلاج الطبيعي والوظيفي؟</summary>يركّز العلاج الطبيعي على الحركة والتوازن، ويساعد العلاج الوظيفي على تطبيق المهارات في أنشطة مثل ارتداء الملابس وتناول الطعام.</details>
 <details><summary>كيف تشارك الأسرة في التأهيل؟</summary>تتيح المتابعة الأسرية مناقشة تقدّم المستفيد ومعرفة كيف يمكن تكرار الأنشطة المناسبة له في المنزل.</details>
 </div></section></main>

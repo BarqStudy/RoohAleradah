@@ -329,3 +329,36 @@ fieldset label{font-size:16px}
 .application{padding:24px 16px}
 }
 .audience .groupArt.pair{background-image:url(audience-pair.webp);background-size:200% 100%}
+
+#highlights{background:linear-gradient(125deg,#e4f3ff80,#fff 77%);padding:clamp(44px,5vw,84px) 0;overflow:hidden}
+.campusLayout{display:grid;grid-template-columns:41% 54%;justify-content:space-between;align-items:center}
+.campusIntro h2{font-size:clamp(42px,4.6vw,78px);margin-bottom:24px;line-height:1.18}
+.campusIntro h2 span{color:#1867b1}
+.benefits details{padding:16px 0}
+.benefits summary{justify-content:flex-start;gap:.4em;font-size:clamp(19px,1.65vw,26px)}
+.benefits summary b{font:500 14px/1.6 Thmanyah;color:#45749e;margin-left:10px}
+.benefits summary:after{margin-right:auto}
+.benefits p{font-size:17px;margin-right:36px;max-width:43ch}
+.benefits details[open]{border-color:#67b6fc}
+.benefits details[open] p{animation:rise .45s var(--curve)}
+.campus{grid-area:1/2;position:relative;isolation:isolate}
+.campus img{width:100%;height:auto;display:block}
+.campus button{position:absolute;inset:var(--y) auto auto var(--x);translate:-50% -50%;display:grid;place-items:center;width:clamp(44px,4vw,62px);aspect-ratio:1;border:2px solid white;border-radius:50%;color:#104784;background:#ffffffed;box-shadow:0 8px 24px #00367444;font-weight:bold}
+.campus button:nth-of-type(1){--x:49%;--y:15%}
+.campus button:nth-of-type(2){--x:22%;--y:43%}
+.campus button:nth-of-type(3){--x:82%;--y:76%}
+.campus button:nth-of-type(4){--x:74%;--y:41%}
+.campus button:is([aria-pressed=true],:hover){background:#0c448b;color:white;transform:scale(1.12)}
+.campus button[aria-pressed=true]:after{content:'';position:absolute;inset:-9px;border:1px solid #318be4;border-radius:50%;animation:pinWave 2.8s infinite}
+@keyframes pinWave{to{transform:scale(1.4);opacity:0}}
+@media(max-width:850px){
+.campusLayout,.campusIntro{display:contents}
+#highlights{display:flex;flex-direction:column;align-items:center}
+.campusIntro h2{text-align:center;margin:0;font-size:clamp(30px,7vw,42px)}
+.campusIntro h2 br{display:none}
+.campusIntro h2 span:before{content:' '}
+.campus{order:1;width:min(94%,450px);margin:16px auto}
+.benefits{order:2;width:min(88%,520px)}
+.benefits p{margin-right:0;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.campus button[aria-pressed=true]:after,.benefits details[open] p{animation:none}}

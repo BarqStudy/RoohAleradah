@@ -242,7 +242,7 @@ apply.onsubmit=async event=>{
   }
 }
 
-const tones=['#eaf4ff','#f4faff','#d9eaff','#e5f2ff','#c7e1fc','#eaf3ff','#f9fbff','#dbeaff']
+const tones=['#eaf4ff','#e2f1ff','#f4faff','#d9eaff','#e5f2ff','#c7e1fc','#eaf3ff','#f9fbff','#dbeaff']
 const sections=[...document.querySelectorAll('main > *,footer')]
 const theme=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -251,3 +251,20 @@ const theme=new IntersectionObserver(entries=>{
   }
 },{rootMargin:'-44% 0px -44% 0px'})
 sections.forEach(section=>theme.observe(section))
+
+const benefits=[...document.querySelectorAll('.benefits details')]
+const pins=[...document.querySelectorAll('.campus button')]
+function syncPins(){
+  pins.forEach((pin,i)=>pin.setAttribute('aria-pressed',String(benefits[i].open)))
+}
+benefits.forEach((detail,i)=>{
+  detail.id='benefit-'+i
+  detail.addEventListener('toggle',syncPins)
+  pins[i].setAttribute('aria-controls',detail.id)
+  pins[i].onclick=()=>{
+    benefits.forEach((entry,j)=>entry.open=i===j)
+    syncPins()
+    if(detail.getBoundingClientRect().bottom>innerHeight)detail.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+  }
+})
+syncPins()
